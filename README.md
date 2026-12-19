@@ -46,6 +46,7 @@ interactive-skill-architect/
 │   ├── security-audit-mode.md      資安稽核模式 Phase S1-S3
 │   ├── eval-mode.md                ★維護者工具：自我測試 Phase E1-E3（非使用者模式）
 │   ├── style-guide.md              規範本體 §1-§13（各模式共用）
+│   ├── targets.md                  目標工具對照表（Claude Code／Codex／Gemini CLI 安裝位置）
 │   ├── quality-checklist.md        13 項品質檢查
 │   └── security-checklist.md       4 維度資安檢查 SEC-1~4＋風險分級
 ├── assets/                         輸出模板
