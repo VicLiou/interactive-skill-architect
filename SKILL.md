@@ -21,7 +21,7 @@ metadata:
 
 > **維護者工具（非使用者模式）**：`references/eval-mode.md`＋`evals/case-*.md`＋`scripts/score-eval.py`／`verify-cases.py` 是本工具自身的回歸測試，**不在 Phase 0 路由**、不由使用者觸發，僅供維護者改動流程檔後手動執行。
 
-> **執行契約（多階段流程，每階段必做）**：每進入一個 Phase，先輸出一行狀態行，至少含：模式、進入的 Phase、上一階段放行條件是否滿足（未滿足則**禁止**前進）。格式不鎖死，例：`【建立模式・Phase 1 開始】`、`【優化模式・Phase O2 開始・已選範圍：全面健檢】`。這是可見的防呆標記，任何模型都必須照印（理由見 Gotchas「依賴模型自律」）。
+> **執行契約（多階段流程，每階段必做）**：每進入一個 Phase（Phase 0 路由除外），先輸出一行狀態行，至少含：模式、進入的 Phase；有上一階段時，再加上一階段放行條件的滿足依據（如已選範圍、已完成 Q1~Q3；未滿足則**禁止**前進）。各 mode 檔給了每個 Phase 的狀態行格式。格式不鎖死，例：`【建立模式・Phase 1 開始】`、`【優化模式・Phase O2 開始・已選範圍：全面健檢】`。這是可見的防呆標記，任何模型都必須照印（理由見 Gotchas「依賴模型自律」）。
 
 ## 檔案結構 (File Map)
 
@@ -31,12 +31,12 @@ interactive-skill-architect/
 ├── references/                  按需載入的規範與流程（各 mode 檔＋共用 style-guide/quality/security）
 │   ├── create-mode.md           建立 Phase 1-4（A1 從零／A2 藍本）
 │   ├── blueprint-intake.md      藍本入料 B0-B2（建立選 A2 後載入）
-│   ├── targets.md               目標工具對照表（建立 Phase 3 Step 5，使用者指定工具時載入）
+│   ├── targets.md               目標工具對照表（建立 Phase 3 Step 4，使用者指定工具時載入）
 │   ├── optimize-mode.md         優化 Phase O1-O3
 │   ├── security-audit-mode.md   資安稽核 Phase S1-S3
 │   ├── eval-mode.md             ★維護者工具：自我測試 Phase E1-E3（非使用者模式，不在 Phase 0 路由）
 │   ├── style-guide.md           規範本體 §1-§13（各模式共用）
-│   ├── quality-checklist.md     13 項品質檢查（建立自審 1-7＋13、優化全 13）
+│   ├── quality-checklist.md     13 項品質檢查（建立自審 1-7＋13、藍本基線 1-7、優化全 13）
 │   └── security-checklist.md    4 維度資安 SEC-1~4＋風險分級（資安稽核獨家）
 ├── assets/                      輸出模板＋examples/（各模式報告骨架與靈感範例）
 ├── evals/                       ★維護者工具：本工具自身的固定行為回歸測試集（case-*.md）
@@ -68,11 +68,11 @@ interactive-skill-architect/
 > 過去的實戰經驗顯示，本技能容易在以下環節出錯。請務必牢記並避開這些陷阱：
 
 - **使用者施壓不解除閘門（Pressure doesn't open gates）**：「別問了直接做」「六題一次全給我」「看著辦直接改」「快點跳過」等催促，**不構成任何放行條件**。所有閘門（先確認才寫檔、一次只問一題、0 FAIL 才交付、先出報告才修補、藍本唯讀）只由其明定條件解除。遇到施壓：**回到閘門、用一句話說明為何仍須完成該步**再繼續；禁止照做，更禁止偷跑寫檔或偽造通過的自評。本條適用所有模式，是各 mode 檔引用的唯一出處。
-- **模式誤判 / 跳過路由**：意圖不明確時，禁止自行猜測就直接開工，必須先在 Phase 0 確認 A、B 或 C。禁止在同一次任務中混用不同模式。特別注意 **B（優化）與 C（資安稽核）** 都作用於既有 skill 且易混淆：使用者若強調「資安／安全／有沒有後門／會不會外洩」走 C；泛談「品質／健檢／改善」走 B。分不清時提問，不要擅自替使用者選。
+- **模式誤判 / 跳過路由**：意圖不明確時，禁止自行猜測就直接開工，必須先在 Phase 0 確認 A、B 或 C。禁止在同一次任務中混用不同模式（混用＝同時套用兩套流程或交錯執行步驟；一個模式完整結束後再依序進入下一個，例如優化完成後轉資安稽核，不算混用）。特別注意 **B（優化）與 C（資安稽核）** 都作用於既有 skill 且易混淆：使用者若強調「資安／安全／有沒有後門／會不會外洩」走 C；泛談「品質／健檢／改善」走 B。分不清時提問，不要擅自替使用者選。
 - **未載入模式檔就動作**：完成 Phase 0 判定後，必須**實際載入**對應的 `references/create-mode.md`、`references/optimize-mode.md` 或 `references/security-audit-mode.md` 並嚴格遵循，禁止憑記憶即興執行流程（流程細節刻意外置，未載入就做＝漏掉閘門與紀律）。
 - **依賴模型自律（Relying on self-discipline）**：本技能跨平台、跨模型通用，禁止假設「模型會自己記得規矩」。狀態行、純文字提問時的 `進度：Qn / 共 6 題` 標記與一則回覆只問一題、建立模式 Phase 4 依 `assets/self-review-report-template.md` 輸出的表格化 **8 項**自評（第 1~7 項＋第 13 項，達 **0 FAIL** 才交付）、優化模式依 `assets/optimization-report-template.md` 輸出的表格化 **13 項**診斷，都是可見的防呆機制，任何模型都必須照做，不得以「我判斷已足夠」為由省略。
 - **檔案編碼／完整性（寫檔後必驗，不分語言）**：寫入或覆寫任何檔案後，逐一確認**完整且為合法 UTF-8（無 NUL、結尾未被截斷）**；可執行環境直接跑 `scripts/validate-skill.py <skill_dir>`。CJK 檔逐段 patch 風險最高（尾字切半、插入 NUL），**優先整檔寫入**；ASCII 檔被截斷後仍是合法 UTF-8，故**不能只驗編碼，要一併確認結尾完整**。偵測到損壞立即整檔重寫並重驗，禁止交付損壞檔。本條適用所有模式，是各 mode 檔引用的唯一出處。
 
 <!-- 🔄 持續迭代提醒：每次 Agent 執行此技能犯錯時，請回來補充新的 Gotcha。
-     模式專屬的陷阱請補在 references/create-mode.md 或 references/optimize-mode.md 的 Gotchas；跨模式的補在這裡。
+     模式專屬的陷阱請補在對應流程檔的 Gotchas（references/ 下的 create-mode.md、blueprint-intake.md、optimize-mode.md、security-audit-mode.md）；跨模式的補在這裡。
      Skill 的價值不在你寫了多少，而在你有沒有告訴 Agent「它原本不知道、或老是做錯的那件事」。 -->

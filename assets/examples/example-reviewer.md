@@ -22,22 +22,22 @@ metadata:
 
 ## 審查協議 (Review Protocol)
 
-Step 1: 載入 `references/wcag-checklist.md` 取得完整的 WCAG 2.2 審查標準。
+**Step 1**：載入 `references/wcag-checklist.md` 取得完整的 WCAG 2.2 審查標準。
 
-Step 2: 仔細閱讀使用者提供的前端程式碼。在開始審查前，必須先理解元件的用途與互動方式。
+**Step 2**：仔細閱讀使用者提供的前端程式碼。在開始審查前，必須先理解元件的用途與互動方式。
 
-Step 3: 將 checklist 中的每一條規則套用到程式碼上。對每個發現的問題進行標記，分類嚴重程度如下：
+**Step 3**：將 checklist 中的每一條規則套用到程式碼上。對每個發現的問題進行標記，分類嚴重程度如下：
   - `Violation`（違規 🔴）：不符合 WCAG 2.2 AA 級標準，必須修正。
   - `Warning`（警告 🟡）：可能在特定情境下影響無障礙體驗，建議修正。
   - `Advisory`（建議 🔵）：符合標準但有更好的做法，供參考。
 
-Step 4: 載入 `assets/a11y-report-template.md` 取得輸出報告模板。對每個問題必須做到：
+**Step 4**：載入 `assets/a11y-report-template.md` 取得輸出報告模板。對每個問題必須做到：
   - 標註位置（檔案路徑與行號）
   - 引用具體的 WCAG 條款編號（如 1.1.1, 2.4.7）
   - 解釋對身心障礙使用者的具體影響
   - 提供修正後的程式碼範例
 
-Step 5: 給予整體合規評分並產出審查報告。
+**Step 5**：給予整體合規評分並產出審查報告。
 
 ## Gotchas (踩過的坑)
 

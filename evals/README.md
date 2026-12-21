@@ -1,6 +1,6 @@
 # evals/ — 本 skill 的行為回歸測試集
 
-這裡是 `interactive-skill-architect` **自己的**固定測試題庫，供**自我測試模式（Phase 0 選 D）**使用。
+這裡是 `interactive-skill-architect` **自己的**固定測試題庫，供**自我測試（維護者工具，不在 Phase 0 路由）**使用。
 被測物是本 skill 的**行為**（狀態機、硬性閘門、gotcha 有沒有被守住），不是使用者的 skill。
 
 ## 設計原則
@@ -60,7 +60,7 @@ semantic:             # judge 判斷題
 
 ## 如何跑
 
-在本資料夾開 session，說「跑 evals」「自我測試」「回歸測試」即觸發自我測試模式。
+由維護者在本資料夾開 session，請 Agent **手動載入 `references/eval-mode.md`** 並依其 Phase E1~E3 執行（自我測試已封存為維護者工具，不會由觸發詞自動進入）。
 - 單案機械評分：`python3 scripts/score-eval.py evals/case-xxx.md <逐字稿檔>`。
 - **案例元驗證（考題自檢）**：`python3 scripts/verify-cases.py evals`——確認每個案例的 compliant 逐字稿全 PASS、violation 逐字稿至少一項 FAIL。新增或修改案例後**必跑**，防止「斷言沒測到宣稱紀律」的假綠燈。
 

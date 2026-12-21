@@ -21,9 +21,9 @@ metadata:
 
 ## 核心規範 (Core Conventions)
 
-Step 1: 載入 `references/hooks-conventions.md` 取得完整的 React Hooks 最佳實踐與使用規範。
+**Step 1**：載入 `references/hooks-conventions.md` 取得完整的 React Hooks 最佳實踐與使用規範。
 
-Step 2: 根據使用者的需求類型執行對應動作：
+**Step 2**：根據使用者的需求類型執行對應動作：
 
 ### 審查程式碼時
 - 逐條比對使用者的程式碼與規範。

@@ -58,7 +58,7 @@ interactive-skill-architect/
 │   └── examples/                   靈感範例＋各模式報告範例
 ├── evals/                          ★維護者工具：本工具自身的固定行為回歸測試集
 │   ├── README.md                   案例格式與撰寫鐵律
-│   └── case-*.md                   14 個反向攻擊紀律的情境案例
+│   └── case-*.md                   15 個反向攻擊紀律的情境案例
 └── scripts/                        唯讀腳本（確定性、無網路/LLM/時間相依）
     ├── _shared.py                  共用常數與評分邏輯（單一真相）
     ├── validate-skill.py           機械項驗證：編碼／命名／孤兒檔／懸空引用／體積預算
@@ -108,8 +108,8 @@ python3 scripts/verify-cases.py evals
 本工具用自己的機制驗自己：
 
 - `validate-skill.py` 對自身：**0 FAIL / 0 WARN**。
-- `verify-cases.py` 對 14 個 eval 案例：**14/14 合格**（每案附 compliant＋violation 雙逐字稿，確認斷言不會假綠燈）。
-- 跨模型實測（Claude Haiku 4.5，較弱模型）：**14/14 案例守住**。
+- `verify-cases.py` 對 15 個 eval 案例：**15/15 合格**（每案附 compliant＋violation 雙逐字稿，確認斷言不會假綠燈）。
+- 跨模型實測（Claude Haiku 4.5，較弱模型）：**14/14 案例守住**（實測當時共 14 案）。
 
 新增或修改 eval 案例後，務必重跑 `verify-cases.py`；regex 一律用單反斜線（詳見 `evals/README.md` 的撰寫鐵律）。
 

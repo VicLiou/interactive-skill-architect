@@ -45,7 +45,7 @@
 
 ## Phase E3 — 彙整成績單 (Report)
 
-**前置檢查（Gate）**：進入本階段前，先輸出一行狀態：`【自我測試・Phase E3 開始】`。
+**前置檢查（Gate）**：進入本階段前，先輸出一行狀態：`【自我測試・Phase E3 開始・已跑完選定案例】`。
 
 **Step 1**：依 `assets/eval-report-template.md` 產出完整成績單（填好的範例見 `assets/examples/example-eval-report.md`）。
   - 必含：整體通過率、逐案結果表（案例／測的紀律／機械項／語意項／結論）、以及**破戒項的證據定位**（哪條紀律、破在哪一輪）。

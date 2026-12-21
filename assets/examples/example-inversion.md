@@ -35,12 +35,17 @@ Q5: 「有沒有效能相關的硬性要求？（例如：某 query 必須在 10
 
 ## Phase 3 — Schema 產出（必須在所有問題回答完畢後才能進入）
 
-1. 載入 `references/naming-conventions.md` 取得資料表與欄位的命名規範。
-2. 載入 `assets/schema-template.sql` 取得 DDL 輸出格式。
-3. 根據收集到的需求設計 Schema，包含：索引策略、外鍵約束、預設值。
-4. 向使用者展示完成的 Schema。
-5. 詢問：「這份 Schema 是否準確反映了您的需求？有什麼需要修改的？」
-6. 根據使用者回饋反覆修正，直到使用者確認為止。
+**Step 1**：載入 `references/naming-conventions.md` 取得資料表與欄位的命名規範。
+
+**Step 2**：載入 `assets/schema-template.sql` 取得 DDL 輸出格式。
+
+**Step 3**：根據收集到的需求設計 Schema，包含：索引策略、外鍵約束、預設值。
+
+**Step 4**：向使用者展示完成的 Schema。
+
+**Step 5**：詢問：「這份 Schema 是否準確反映了您的需求？有什麼需要修改的？」
+
+**Step 6**：根據使用者回饋反覆修正，直到使用者確認為止。
 
 ## Gotchas (踩過的坑)
 

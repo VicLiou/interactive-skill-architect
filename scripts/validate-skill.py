@@ -106,7 +106,7 @@ def main():
         fm = m.group(1)
         nm = re.search(r"^name:\s*(.+?)\s*$", fm, re.M)
         if not nm: add("FAIL", "name 欄位", "frontmatter 無 name")
-        elif nm.group(1).strip() != folder: add("WARN", "name＝資料夾", f"name={nm.group(1).strip()} ≠ 資料夾={folder}")
+        elif nm.group(1).strip().strip("\"'") != folder: add("WARN", "name＝資料夾", f"name={nm.group(1).strip()} ≠ 資料夾={folder}")
         else: add("PASS", "name＝資料夾", folder)
         add("PASS" if "description:" in fm else "FAIL", "description", "有 description" if "description:" in fm else "frontmatter 無 description")
 
@@ -177,14 +177,14 @@ def main():
     def est_tokens(s):
         cjk = sum(1 for ch in s if '一' <= ch <= '鿿' or '぀' <= ch <= 'ヿ')
         return int(cjk * 1.7 + (len(s) - cjk) / 4)   # 粗估：CJK≈1.7 token/字，其餘≈4 char/token
-    sl, st = skill.count("\n") + 1, est_tokens(skill)   # 行數含空白行與 frontmatter（保守）
+    sl, st = len(skill.splitlines()), est_tokens(skill)   # 行數含空白行與 frontmatter（保守）
     size_probs = []
     if sl > 500:  size_probs.append(f"SKILL.md {sl} 行 > 500（FAIL，§12 硬上限）")
     if st > 5000: size_probs.append(f"SKILL.md 估算 ~{st} token > 5000（WARN，§12 軟上限）")
     for p in files:
         rel = os.path.relpath(p, target).replace(os.sep, "/")
         if rel.startswith("references/") and rel.endswith(".md"):
-            n = open(p, encoding="utf-8", errors="replace").read().count("\n") + 1
+            n = len(open(p, encoding="utf-8", errors="replace").read().splitlines())
             if n > 800: size_probs.append(f"{rel} {n} 行 > 800（WARN）")
     add("FAIL" if sl > 500 else ("WARN" if size_probs else "PASS"), "體積預算",
         "; ".join(size_probs) or f"SKILL.md {sl} 行 / ~{st} token，references 均在上限內")

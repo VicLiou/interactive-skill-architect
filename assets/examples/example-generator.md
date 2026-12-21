@@ -21,19 +21,19 @@ metadata:
 
 ## 執行步驟 (Execution Steps)
 
-Step 1: 載入 `references/report-style-guide.md` 取得語氣與格式規範。
+**Step 1**：載入 `references/report-style-guide.md` 取得語氣與格式規範。
 
-Step 2: 載入 `assets/weekly-report-template.md` 取得輸出的固定結構。
+**Step 2**：載入 `assets/weekly-report-template.md` 取得輸出的固定結構。
 
-Step 3: 向使用者詢問填寫模板所需的資訊：
+**Step 3**：向使用者詢問填寫模板所需的資訊：
   - 本週完成的工作項目（含具體進度百分比）
   - 遇到的阻礙或風險
   - 下週預計的工作計畫
   - 需要協助或決策的事項
 
-Step 4: 嚴格照模板填寫每一個欄位。模板中的每個章節都必須出現在最終輸出中，禁止自行新增或省略段落。
+**Step 4**：嚴格照模板填寫每一個欄位。模板中的每個章節都必須出現在最終輸出中，禁止自行新增或省略段落。
 
-Step 5: 將完成的週報交給使用者確認。
+**Step 5**：將完成的週報交給使用者確認。
 
 ## Gotchas (踩過的坑)
 
